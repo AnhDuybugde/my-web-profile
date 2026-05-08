@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
+/* ===== CSS Custom Properties (Design Tokens) ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card-bg: #ffffff;
+  --card-border: #cffafe;
+  --accent: #06b6d4;
+  --accent-secondary: #0ea5e9;
+  --accent-glow: rgba(6, 182, 212, 0.25);
+  --accent-warm: #f59e0b;
+  --muted: #475569;
+  --muted-bg: #ecf0f1;
+  --timeline-line: #a5f3fc;
+  --nav-bg: rgba(248, 250, 252, 0.85);
+  --section-alt: #f1f5f9;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card-bg: #1e293b;
+  --card-border: #164e63;
+  --accent: #06b6d4;
+  --accent-secondary: #0ea5e9;
+  --accent-glow: rgba(6, 182, 212, 0.2);
+  --accent-warm: #fbbf24;
+  --muted: #cbd5e1;
+  --muted-bg: #1e293b;
+  --timeline-line: #06b6d4;
+  --nav-bg: rgba(15, 23, 42, 0.85);
+  --section-alt: #1e293b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-warm: var(--accent-warm);
+  --color-muted: var(--muted);
+  --color-muted-bg: var(--muted-bg);
+  --color-timeline-line: var(--timeline-line);
+  --color-nav-bg: var(--nav-bg);
+  --color-section-alt: var(--section-alt);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== Base Styles ===== */
+* {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* ===== Utility Classes ===== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary), var(--accent-warm));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-border {
+  box-shadow: 0 0 20px var(--accent-glow), inset 0 0 20px rgba(22, 163, 74, 0.03);
+}
+
+.glass {
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ===== Botanical Leaf Animation ===== */
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-3deg) translateY(0px); }
+  33%       { transform: rotate(2deg) translateY(-6px); }
+  66%       { transform: rotate(-1deg) translateY(-3px); }
+}
+
+@keyframes leaf-drift {
+  0%, 100% { transform: rotate(5deg) translateY(0px) translateX(0px); }
+  50%       { transform: rotate(-2deg) translateY(-12px) translateX(4px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-leaf-sway {
+  animation: leaf-sway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-leaf-drift {
+  animation: leaf-drift 8s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+/* ===== Timeline ===== */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 20px;
+  }
+}
+
+/* ===== Section Divider ===== */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+  opacity: 0.3;
+}
+
+/* ===== Pinned project featured card ===== */
+.featured-card {
+  background: linear-gradient(135deg, var(--accent)/8%, var(--accent-secondary)/5%);
+  border: 1.5px solid var(--accent);
 }

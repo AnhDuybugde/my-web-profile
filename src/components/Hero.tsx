@@ -49,12 +49,13 @@ function LeafSVG({
   );
 }
 
-function FernSVG({ className }: { className?: string }) {
+function FernSVG({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg
       viewBox="0 0 120 200"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path
